@@ -1,2 +1,2 @@
-- Added Suspicious Sand and Gravel in fragile blocks by default
-- Fixed crash when getShape is called with abnormal parameters (e.g. Create Ponder)
+- Added `paneBuildingSupportBlocks` option to opt-in additional blocks into Pane Building Support, even if they are non-standard
+- Added `disableDoubleClickStacking` option for disabling Vanilla's pickup-all feature (default: false)
