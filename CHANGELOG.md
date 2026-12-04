@@ -1,1 +1,2 @@
-- Updated to Minecraft 26.3
+- Added `is_pane_building_support_block` Shogi rule for overriding opt-in behavior
+- Added `disableDoubleClickStacking` option for disabling Vanilla's pickup-all feature (default: false)
