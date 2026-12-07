@@ -54,7 +54,7 @@ public class NavigateToGhostIngredients extends AbstractClientTweak {
         }
 
         final var ghostSlots = (GhostSlotsAccessor) ((RecipeBookComponentAccessor) recipeBookComponent).getGhostSlots();
-        final var hoveredSlot = ((AbstractContainerScreenAccessor) screen).getHoveredSlot();
+        final var hoveredSlot = ((AbstractContainerScreenAccessor) screen).callGetHoveredSlot();
         final var ghostSlot = (GhostSlotAccessor) ghostSlots.getIngredients().get(hoveredSlot);
         if (ghostSlot == null || ghostSlot.getIsResultSlot()) {
             return false;
@@ -70,9 +70,8 @@ public class NavigateToGhostIngredients extends AbstractClientTweak {
                 for (final var result : entry.resultItems(context)) {
                     if (ItemStack.isSameItemSameComponents(result, ghostItem)) {
                         if (currentEntry == null) {
-                            final var recipeBookPage = ((RecipeBookComponentAccessor) recipeBookComponent).getRecipeBookPage();
-                            final var initialCollection = recipeBookPage.getLastClickedRecipeCollection();
-                            final var initialRecipeId = recipeBookPage.getLastClickedRecipe();
+                            final var initialCollection = ((RecipeBookComponentAccessor) recipeBookComponent).getLastRecipeCollection();
+                            final var initialRecipeId = ((RecipeBookComponentAccessor) recipeBookComponent).getLastRecipe();
                             if (initialCollection != null && initialRecipeId != null) {
                                 currentEntry = new HistoryEntry(initialCollection, initialRecipeId);
                             }

@@ -64,12 +64,11 @@ public class RecipeBookComponentMixin {
             final var retainedSearch = clienttweaks$retainedSearches.get(recipeBookType);
             if (retainedSearch != null && !retainedSearch.equals(searchBox.getValue())) {
                 searchBox.setValue(retainedSearch);
-                ((RecipeBookComponentAccessor) this).callCheckSearchStringUpdate();
             }
         }
     }
 
-    @Inject(method = "checkSearchStringUpdate()V", at = @At("TAIL"))
+    @Inject(method = "checkSearchStringUpdate(Ljava/lang/String;)V", at = @At("TAIL"))
     void saveRetainedSearch(CallbackInfo callbackInfo) {
         final var config = ClientTweaksConfig.getActiveOrNull();
         if (config == null || !config.recipeBook.retainRecipeBookSearch) {

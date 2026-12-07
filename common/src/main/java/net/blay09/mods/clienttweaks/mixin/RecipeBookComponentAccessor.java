@@ -3,7 +3,6 @@ package net.blay09.mods.clienttweaks.mixin;
 import net.minecraft.client.ClientRecipeBook;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.recipebook.GhostSlots;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookPage;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
@@ -25,12 +24,12 @@ public interface RecipeBookComponentAccessor {
     ClientRecipeBook getBook();
 
     @Accessor
-    RecipeBookPage getRecipeBookPage();
+    RecipeCollection getLastRecipeCollection();
+
+    @Accessor
+    RecipeDisplayId getLastRecipe();
 
     @Invoker
-    void callCheckSearchStringUpdate();
-
-    @Invoker
-    boolean callTryPlaceRecipe(RecipeCollection recipeCollection, RecipeDisplayId recipeDisplayId, boolean shiftDown);
+    void callTryPlaceRecipe(RecipeCollection recipeCollection, RecipeDisplayId recipeDisplayId, boolean shiftDown);
 
 }
