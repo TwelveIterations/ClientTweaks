@@ -9,6 +9,7 @@
     "HudMixin",
     "BlockStateBaseMixin",
     "CreativeModeInventoryScreenMixin",
+    "AbstractRecipeBookScreenMixin",
     "RecipeBookComponentMixin",
     "ItemMixin",
     "MultiPlayerGameModeMixin",
